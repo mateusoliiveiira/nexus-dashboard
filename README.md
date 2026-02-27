@@ -311,17 +311,6 @@ npm run dev
 
 ---
 
-# 🚀 Melhorias Futuras
-
-- Autenticação real com JWT  
-- Backend com Node / Spring / PHP  
-- Banco de dados PostgreSQL  
-- Dashboard com gráficos  
-- Dark mode  
-- Controle de permissões (admin/user)  
-- Upload de avatar  
-
----
 
 # 👨‍💻 Autor
 
