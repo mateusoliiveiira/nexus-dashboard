@@ -1,153 +1,117 @@
-🚀 NexusDash – Crypto Dashboard
+# 🚀 NexusDash – Crypto Dashboard
 
 Mini painel administrativo (Dashboard) para gestão de usuários e movimentações financeiras em uma plataforma de criptoativos.
 
 Projeto desenvolvido com foco em:
 
-Interface moderna e consistente
+- Interface moderna e consistente  
+- Arquitetura organizada  
+- Boas práticas com React + TypeScript  
+- Separação clara entre mock local e API real  
 
-Arquitetura organizada
+---
 
-Boas práticas com React + TypeScript
+# 📌 Visão Geral
 
-Separação clara entre mock local e API real
+O **NexusDash** é um dashboard que simula uma plataforma de criptomoedas, permitindo:
 
-📌 Visão Geral
+- Login com validação
+- Visualização de métricas financeiras
+- Gestão de usuários
+- Depósitos
+- Saques
+- Conversões entre ativos (utilizando API real da CoinGecko)
 
-O NexusDash é um dashboard que simula uma plataforma de criptomoedas, permitindo:
+---
 
-Login com validação
+# 🧱 Stack Tecnológica
 
-Visualização de métricas financeiras
+- **React + Vite**
+- **TypeScript**
+- **TailwindCSS**
+- **CoinGecko API**
+- **Context API (React)**
 
-Gestão de usuários
 
-Depósitos
+---
 
-Saques
-
-Conversões entre ativos (utilizando API real da CoinGecko)
-
-🧱 Stack Tecnológica
-
-React + Vite → Estrutura e build rápido
-
-TypeScript → Tipagem e segurança
-
-TailwindCSS → Estilização moderna e responsiva
-
-CoinGecko API → Cotação real de criptoativos
-
-Context API → Gerenciamento global de estado
-
-📂 Estrutura do Projeto
-src/
- ├── layout/
- │    └── DashboardLayout.tsx
- ├── pages/
- │    ├── Home.tsx
- │    ├── Users.tsx
- │    ├── Deposit.tsx
- │    ├── Withdraw.tsx
- │    └── Convert.tsx
- ├── store/
- │    └── appstoree.tsx
- ├── mocks/
- │    ├── users.ts
- │    └── movements.ts
- ├── utils/
- │    └── format.ts
- ├── types.ts
- └── main.tsx
-🔐 Tela de Login
+# 🔐 Tela de Login
 
 Validações implementadas:
 
-Email obrigatório
+- Email obrigatório  
+- Formato válido de email  
+- Senha obrigatória  
+- Mínimo de 6 caracteres  
 
-Formato válido de email
+Não possui autenticação real (mock), apenas redirecionamento para `/home`.
 
-Senha obrigatória
+---
 
-Mínimo de 6 caracteres
-
-Não possui autenticação real (mock), apenas redirecionamento para /home.
-
-📊 Dashboard (Home)
+# 📊 Dashboard (Home)
 
 Exibe:
 
-Total depositado
-
-Total sacado
-
-Volume líquido em BRL
-
-Usuários ativos
-
-Últimas movimentações
-
-Saldos por ativo
+- Total depositado  
+- Total sacado  
+- Volume líquido em BRL  
+- Usuários ativos  
+- Últimas movimentações  
+- Saldos por ativo  
 
 Conversões aparecem como:
 
-Conversão (Entrada)
+- Conversão (Entrada)  
+- Conversão (Saída)  
 
-Conversão (Saída)
+---
 
-👥 Página de Usuários
+# 👥 Página de Usuários
 
 Funcionalidades:
 
-Busca por nome ou email
-
-Filtro por status
-
-Paginação
-
-Cards estatísticos
-
-Tabela no desktop
-
-Cards no mobile
+- Busca por nome ou email  
+- Filtro por status  
+- Paginação  
+- Cards estatísticos  
+- Tabela no desktop  
+- Cards no mobile  
 
 Status disponíveis:
 
-ACTIVE (Ativo)
+- ACTIVE (Ativo)  
+- PENDING (Pendente)  
+- BLOCKED (Bloqueado)  
 
-PENDING (Pendente)
+---
 
-BLOCKED (Bloqueado)
-
-💳 Depósito
+# 💳 Depósito
 
 Permite registrar:
 
-Usuário
-
-Ativo
-
-Valor
-
-Observação opcional
+- Usuário  
+- Ativo  
+- Valor  
+- Observação opcional  
 
 Validações:
 
-Usuário obrigatório
+- Usuário obrigatório  
+- Valor maior que zero  
 
-Valor maior que zero
+---
 
-🏦 Saque
+# 🏦 Saque
 
 Valida:
 
-Saldo suficiente
+- Saldo suficiente  
+- Usuário obrigatório  
+- Valor válido  
 
-Usuário obrigatório
+---
 
-Valor válido
-
-🔁 Conversão (API Real)
+# 🔁 Conversão (API Real)
 
 A tela de conversão utiliza a API da CoinGecko:
 
@@ -155,96 +119,211 @@ https://api.coingecko.com/api/v3/simple/price
 
 Características:
 
-Cotação em tempo real
-
-Cache de 60 segundos
-
-Debounce para evitar múltiplas requisições
-
-AbortController para controle de chamadas
+- Cotação em tempo real  
+- Cache de 60 segundos  
+- Debounce para evitar múltiplas requisições  
+- AbortController para controle de chamadas  
 
 Cada conversão gera:
 
-1 movimentação de saída
+- 1 movimentação de saída  
+- 1 movimentação de entrada  
 
-1 movimentação de entrada
+---
 
-🧠 Gerenciamento de Estado
+# 🧠 Gerenciamento de Estado
 
-O estado global é controlado via:
-
-AppStoreProvider
+O estado global é controlado via `AppStoreProvider`.
 
 Responsável por:
 
-movements
-
-balances
-
-deposit()
-
-withdraw()
-
-convert()
+- movements  
+- balances  
+- deposit()  
+- withdraw()  
+- convert()  
 
 Os saldos são recalculados automaticamente a cada movimentação.
 
-🎨 Design System
+---
 
-Layout responsivo (mobile-first)
+# 🎨 Design System
 
-Rounded-3xl
+- Layout responsivo (mobile-first)  
+- Rounded-3xl  
+- Sombras suaves  
+- Indicadores visuais por status  
+- Números com `tabular-nums`  
+- UI consistente entre telas  
 
-Sombras suaves
+---
 
-Indicadores visuais por status
+# ▶️ Como Rodar o Projeto
 
-Números com tabular-nums
+### 1️⃣ Clonar o repositório
 
-UI consistente entre telas
+---
 
-▶️ Como Rodar o Projeto
-1️⃣ Clonar o repositório
+# 🔐 Tela de Login
+
+Validações implementadas:
+
+- Email obrigatório  
+- Formato válido de email  
+- Senha obrigatória  
+- Mínimo de 6 caracteres  
+
+Não possui autenticação real (mock), apenas redirecionamento para `/home`.
+
+---
+
+# 📊 Dashboard (Home)
+
+Exibe:
+
+- Total depositado  
+- Total sacado  
+- Volume líquido em BRL  
+- Usuários ativos  
+- Últimas movimentações  
+- Saldos por ativo  
+
+Conversões aparecem como:
+
+- Conversão (Entrada)  
+- Conversão (Saída)  
+
+---
+
+# 👥 Página de Usuários
+
+Funcionalidades:
+
+- Busca por nome ou email  
+- Filtro por status  
+- Paginação  
+- Cards estatísticos  
+- Tabela no desktop  
+- Cards no mobile  
+
+Status disponíveis:
+
+- ACTIVE (Ativo)  
+- PENDING (Pendente)  
+- BLOCKED (Bloqueado)  
+
+---
+
+# 💳 Depósito
+
+Permite registrar:
+
+- Usuário  
+- Ativo  
+- Valor  
+- Observação opcional  
+
+Validações:
+
+- Usuário obrigatório  
+- Valor maior que zero  
+
+---
+
+# 🏦 Saque
+
+Valida:
+
+- Saldo suficiente  
+- Usuário obrigatório  
+- Valor válido  
+
+---
+
+# 🔁 Conversão (API Real)
+
+A tela de conversão utiliza a API da CoinGecko:
+
+https://api.coingecko.com/api/v3/simple/price
+
+Características:
+
+- Cotação em tempo real  
+- Cache de 60 segundos  
+- Debounce para evitar múltiplas requisições  
+- AbortController para controle de chamadas  
+
+Cada conversão gera:
+
+- 1 movimentação de saída  
+- 1 movimentação de entrada  
+
+---
+
+# 🧠 Gerenciamento de Estado
+
+O estado global é controlado via `AppStoreProvider`.
+
+Responsável por:
+
+- movements  
+- balances  
+- deposit()  
+- withdraw()  
+- convert()  
+
+Os saldos são recalculados automaticamente a cada movimentação.
+
+---
+
+# 🎨 Design System
+
+- Layout responsivo (mobile-first)  
+- Rounded-3xl  
+- Sombras suaves  
+- Indicadores visuais por status  
+- Números com `tabular-nums`  
+- UI consistente entre telas  
+
+---
+
+# ▶️ Como Rodar o Projeto
+
+### 1️⃣ Clonar o repositório
 git clone https://github.com/seu-usuario/nexusdash.git
-2️⃣ Instalar dependências
+
+### 2️⃣ Instalar dependências
+
 npm install
 
-ou
+### 3️⃣ Rodar em desenvolvimento
 
-yarn
-3️⃣ Rodar em desenvolvimento
 npm run dev
 
-Acesse:
+---
 
-http://localhost:5173
-📌 Regras do Projeto
+# 📌 Regras do Projeto
 
-Apenas a tela “Conversão” utiliza API real
+- Apenas a tela “Conversão” utiliza API real  
+- Todas as outras telas usam mock local  
+- Não utiliza backend  
+- Não possui banco de dados  
 
-Todas as outras telas usam mock local
+---
 
-Não utiliza backend
+# 🚀 Melhorias Futuras
 
-Não possui banco de dados
+- Autenticação real com JWT  
+- Backend com Node / Spring / PHP  
+- Banco de dados PostgreSQL  
+- Dashboard com gráficos  
+- Dark mode  
+- Controle de permissões (admin/user)  
+- Upload de avatar  
 
-🚀 Melhorias Futuras
+---
 
-Autenticação real com JWT
+# 👨‍💻 Autor
 
-Backend com Node / Spring / PHP
-
-Banco de dados PostgreSQL
-
-Dashboard com gráficos
-
-Dark mode
-
-Controle de permissões (admin/user)
-
-Upload de avatar
-
-👨‍💻 Autor
-
-Desenvolvido por Mateus Oliveira
+Desenvolvido por **Mateus Oliveira**  
 Projeto para portfólio profissional.
