@@ -297,8 +297,7 @@ export default function Login() {
 
               {/* tiny footer */}
               <div className="mt-6 flex items-center justify-between text-[11px] text-slate-500">
-                <span>React + Vite + TS</span>
-                <span className="hidden sm:inline">Tailwind • UI demo</span>
+               
               </div>
             </div>
           </div>
