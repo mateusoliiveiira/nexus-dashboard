@@ -158,12 +158,6 @@ Os saldos são recalculados automaticamente a cada movimentação.
 
 ---
 
-# ▶️ Como Rodar o Projeto
-
-### 1️⃣ Clonar o repositório
-
----
-
 # 🔐 Tela de Login
 
 Validações implementadas:
