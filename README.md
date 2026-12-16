@@ -1,312 +1,34 @@
-# 🚀 NexusDash – Crypto Dashboard
+# NexusDash
 
-Mini painel administrativo (Dashboard) para gestão de usuários e movimentações financeiras em uma plataforma de criptoativos.
+[**Abrir demonstração**](https://crypto-three-drab.vercel.app) · [Código da aplicação](src) · [Dependências](package.json)
 
-Projeto desenvolvido com foco em:
+Painel de criptoativos desenvolvido por **Mateus Oliveira** com React, TypeScript, Vite e Tailwind CSS. A aplicação simula a gestão de usuários e saldos. Apenas o conversor consulta um serviço externo de cotações, a CoinGecko.
 
-- Interface moderna e consistente  
-- Arquitetura organizada  
-- Boas práticas com React + TypeScript  
-- Separação clara entre mock local e API real  
+## Como explorar a demonstração
 
----
+1. Entre com dados fictícios. A tela valida o formato do e-mail e exige uma senha de pelo menos seis caracteres. Não use credenciais reais.
+2. Localize um usuário por nome ou e-mail. Compare a tabela no computador com os cartões no celular.
+3. Registre um depósito simulado e confira o saldo. Tente sacar mais do que o disponível para observar a validação.
+4. Faça uma conversão. O painel registra uma saída no ativo de origem e uma entrada no de destino.
 
-# 📌 Visão Geral
+## Como os dados circulam
 
-O **NexusDash** é um dashboard que simula uma plataforma de criptomoedas, permitindo:
+| Parte | Comportamento |
+| --- | --- |
+| Painel | Exibe depósitos, saques, volume líquido em reais, saldos e movimentações recentes. |
+| Estado | O `AppStoreProvider` usa a Context API para coordenar saldos e movimentações locais. |
+| Conversor | Consulta a [CoinGecko](https://api.coingecko.com/api/v3/simple/price) e reaproveita cotações por 60 segundos. |
+| Requisições | Aguarda uma pausa na digitação e cancela consultas pendentes com `AbortController`. |
 
-- Login com validação
-- Visualização de métricas financeiras
-- Gestão de usuários
-- Depósitos
-- Saques
-- Conversões entre ativos (utilizando API real da CoinGecko)
+O projeto não possui autenticação real, servidor próprio ou banco de dados. Nenhuma operação movimenta dinheiro.
 
----
+## Execução local
 
-# 🧱 Stack Tecnológica
+Com Node.js e npm instalados, execute os comandos abaixo e abra o endereço indicado pelo Vite.
 
-- **React + Vite**
-- **TypeScript**
-- **TailwindCSS**
-- **CoinGecko API**
-- **Context API (React)**
-
-
----
-
-# 🔐 Tela de Login
-
-Validações implementadas:
-
-- Email obrigatório  
-- Formato válido de email  
-- Senha obrigatória  
-- Mínimo de 6 caracteres  
-
-Não possui autenticação real (mock), apenas redirecionamento para `/home`.
-
----
-
-# 📊 Dashboard (Home)
-
-Exibe:
-
-- Total depositado  
-- Total sacado  
-- Volume líquido em BRL  
-- Usuários ativos  
-- Últimas movimentações  
-- Saldos por ativo  
-
-Conversões aparecem como:
-
-- Conversão (Entrada)  
-- Conversão (Saída)  
-
----
-
-# 👥 Página de Usuários
-
-Funcionalidades:
-
-- Busca por nome ou email  
-- Filtro por status  
-- Paginação  
-- Cards estatísticos  
-- Tabela no desktop  
-- Cards no mobile  
-
-Status disponíveis:
-
-- ACTIVE (Ativo)  
-- PENDING (Pendente)  
-- BLOCKED (Bloqueado)  
-
----
-
-# 💳 Depósito
-
-Permite registrar:
-
-- Usuário  
-- Ativo  
-- Valor  
-- Observação opcional  
-
-Validações:
-
-- Usuário obrigatório  
-- Valor maior que zero  
-
----
-
-# 🏦 Saque
-
-Valida:
-
-- Saldo suficiente  
-- Usuário obrigatório  
-- Valor válido  
-
----
-
-# 🔁 Conversão (API Real)
-
-A tela de conversão utiliza a API da CoinGecko:
-
-https://api.coingecko.com/api/v3/simple/price
-
-Características:
-
-- Cotação em tempo real  
-- Cache de 60 segundos  
-- Debounce para evitar múltiplas requisições  
-- AbortController para controle de chamadas  
-
-Cada conversão gera:
-
-- 1 movimentação de saída  
-- 1 movimentação de entrada  
-
----
-
-# 🧠 Gerenciamento de Estado
-
-O estado global é controlado via `AppStoreProvider`.
-
-Responsável por:
-
-- movements  
-- balances  
-- deposit()  
-- withdraw()  
-- convert()  
-
-Os saldos são recalculados automaticamente a cada movimentação.
-
----
-
-# 🎨 Design System
-
-- Layout responsivo (mobile-first)  
-- Rounded-3xl  
-- Sombras suaves  
-- Indicadores visuais por status  
-- Números com `tabular-nums`  
-- UI consistente entre telas  
-
----
-
-# 🔐 Tela de Login
-
-Validações implementadas:
-
-- Email obrigatório  
-- Formato válido de email  
-- Senha obrigatória  
-- Mínimo de 6 caracteres  
-
-Não possui autenticação real (mock), apenas redirecionamento para `/home`.
-
----
-
-# 📊 Dashboard (Home)
-
-Exibe:
-
-- Total depositado  
-- Total sacado  
-- Volume líquido em BRL  
-- Usuários ativos  
-- Últimas movimentações  
-- Saldos por ativo  
-
-Conversões aparecem como:
-
-- Conversão (Entrada)  
-- Conversão (Saída)  
-
----
-
-# 👥 Página de Usuários
-
-Funcionalidades:
-
-- Busca por nome ou email  
-- Filtro por status  
-- Paginação  
-- Cards estatísticos  
-- Tabela no desktop  
-- Cards no mobile  
-
-Status disponíveis:
-
-- ACTIVE (Ativo)  
-- PENDING (Pendente)  
-- BLOCKED (Bloqueado)  
-
----
-
-# 💳 Depósito
-
-Permite registrar:
-
-- Usuário  
-- Ativo  
-- Valor  
-- Observação opcional  
-
-Validações:
-
-- Usuário obrigatório  
-- Valor maior que zero  
-
----
-
-# 🏦 Saque
-
-Valida:
-
-- Saldo suficiente  
-- Usuário obrigatório  
-- Valor válido  
-
----
-
-# 🔁 Conversão (API Real)
-
-A tela de conversão utiliza a API da CoinGecko:
-
-https://api.coingecko.com/api/v3/simple/price
-
-Características:
-
-- Cotação em tempo real  
-- Cache de 60 segundos  
-- Debounce para evitar múltiplas requisições  
-- AbortController para controle de chamadas  
-
-Cada conversão gera:
-
-- 1 movimentação de saída  
-- 1 movimentação de entrada  
-
----
-
-# 🧠 Gerenciamento de Estado
-
-O estado global é controlado via `AppStoreProvider`.
-
-Responsável por:
-
-- movements  
-- balances  
-- deposit()  
-- withdraw()  
-- convert()  
-
-Os saldos são recalculados automaticamente a cada movimentação.
-
----
-
-# 🎨 Design System
-
-- Layout responsivo (mobile-first)  
-- Rounded-3xl  
-- Sombras suaves  
-- Indicadores visuais por status  
-- Números com `tabular-nums`  
-- UI consistente entre telas  
-
----
-
-# ▶️ Como Rodar o Projeto
-
-### 1️⃣ Clonar o repositório
-git clone https://github.com/seu-usuario/nexusdash.git
-
-### 2️⃣ Instalar dependências
-
+~~~bash
+git clone https://github.com/mateusoliiveiira/nexus-dashboard.git
+cd nexus-dashboard
 npm install
-
-### 3️⃣ Rodar em desenvolvimento
-
 npm run dev
-
----
-
-# 📌 Regras do Projeto
-
-- Apenas a tela “Conversão” utiliza API real  
-- Todas as outras telas usam mock local  
-- Não utiliza backend  
-- Não possui banco de dados  
-
----
-
-
-# 👨‍💻 Autor
-
-Desenvolvido por **Mateus Oliveira**  
-Projeto para portfólio profissional.
+~~~
